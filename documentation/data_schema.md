@@ -1,6 +1,6 @@
 # FinOpsFlow Data Schema
 
-> **Status:** Proposed shared schema refinement with Unit Economics & ML schema additions; Physical types, validation policies, and the telemetry, cost allocation, and unit economics output contracts are provisional and require team review and runtime validation.
+> **Status:** Proposed shared schema refinement with Unit Economics & ML schema additions; awaiting pull request review; Physical types, validation policies, and the telemetry, cost allocation, and unit economics output contracts are provisional and require team review and runtime validation.
 
 The table preserves the 44 raw billing columns, source order, and field meanings. Keep the source CSV and original field text available for replay and audit. Database types below describe the proposed curated layer. Ingestion metadata is kept separately from the source CSV contract.
 
