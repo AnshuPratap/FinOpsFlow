@@ -1,6 +1,6 @@
 # FinOpsFlow Data Schema
 
-> **Status:** Proposed shared schema refinement awaiting pull request review. Physical types and validation policies are provisional and require team review and runtime validation.
+> **Status:** Proposed shared schema refinement with Unit Economics & ML schema additions; awaiting pull request review; Physical types, validation policies, and the telemetry, cost allocation, and unit economics output contracts are provisional and require team review and runtime validation.
 
 The table preserves the 44 raw billing columns, source order, and field meanings. Keep the source CSV and original field text available for replay and audit. Database types below describe the proposed curated layer. Ingestion metadata is kept separately from the source CSV contract.
 
@@ -135,6 +135,54 @@ USD was the sample's only populated currency. Use these sample-specific totals a
 | Dashboard Development | Use agreed calendar, currency filters, billed/effective definitions, data-quality indicators, and presentation rounding. |
 
 Pending team decisions include timezone and calendar, decimal rounding and derived calculations, null mappings and quarantine, category and provider aliases, cross-export identity and deduplication, tag and allocation mappings, telemetry interfaces, and reconciliation acceptance criteria. Database runtime validation remains pending.
+
+## Telemetry Schema
+
+> **Suggested reporting grain:** One record per `UsageDate` and `ApplicationId` (and `BusinessUnit` where applicable). Keep customer-level data only if source telemetry supports it and the team approves its use. Daily cost and telemetry joins use one team-approved reporting timezone; verify source timezone before UTC conversion.
+
+| Field | Suggested type | Meaning / rule |
+|---|---|---|
+| `UsageDate` | `DATE` | Application usage date in the approved reporting calendar. |
+| `ApplicationId` | `VARCHAR` | Stable application identifier used by telemetry, allocation, and reporting. |
+| `BusinessUnit` | `VARCHAR` | Department or business unit, when supplied by the source or approved mapping. |
+| `ActiveUsers` | `BIGINT` | Daily active-user count; define the activity event and distinct-user rule. |
+| `ApiCalls` | `BIGINT` | Daily API-call count; define included call types and exclusions. |
+| `CustomerId` | `VARCHAR` (optional) | Include only when telemetry has customer-level information and its use is approved. |
+
+## Cost Allocation Schema
+
+| Field | Suggested type | Meaning / rule |
+|---|---|---|
+| `ProviderName` | `VARCHAR` | Provider namespace (for example, AWS, Microsoft, Google Cloud, or Oracle). |
+| `BillingAccountId` | `VARCHAR` | Provider-scoped billing account identifier. |
+| `ResourceId` | `VARCHAR` | Provider-scoped resource identifier, when available. |
+| `ApplicationId` | `VARCHAR` | Application receiving the mapped share of cost. |
+| `AllocationMethod` | `VARCHAR` | Direct or shared; record the approved method. |
+| `AllocationWeight` | `DECIMAL` | Share assigned to this target; shared weights must sum to 1 per resource and effective period. |
+| `EffectiveFrom` | `DATE` | Inclusive start of mapping validity. |
+| `EffectiveTo` | `DATE` | Exclusive end of mapping validity; support open-ended current mappings. |
+
+When no valid mapping exists, retain the cost as unallocated and report it separately; do not assign it arbitrarily. Extract only allocation tags approved by the team, after validating tag keys and values.
+
+## Unit Economics Output Schema
+
+> **Proposal status:** This is a proposed interface from Unit Economics & ML to dashboard reporting.
+
+The output carries time, application, currency, cost definition, and denominator together so a unit-cost figure remains interpretable. Daily cost and telemetry joins use one team-approved reporting timezone; verify source timezone before UTC conversion. Define monthly denominators separately; monthly active users are not automatically the sum of daily active users.
+
+| Field | Suggested type | Meaning / rule |
+|---|---|---|
+| `UsageDate` | `DATE` | Daily reporting date after the approved timezone and attribution rule are applied. |
+| `ApplicationId` | `VARCHAR` | Application identifier; use the approved telemetry/allocation key. |
+| `BillingCurrency` | `VARCHAR` | Currency of the source cost (validate as ISO 4217); never aggregate currencies together. |
+| `CostMeasure` | `VARCHAR` | `EffectiveCost` or `BilledCost`; label which field produced the metric. The proposal recommends `EffectiveCost` for unit economics and retaining `BilledCost` for invoice reconciliation; team approval is required and the measures must remain separate. |
+| `TotalCost` | `DECIMAL` | Currency-qualified cost before application allocation, at the defined reporting grain. |
+| `AllocatedCost` | `DECIMAL` | Cost assigned to this application under the approved allocation mapping. |
+| `DenominatorType` | `VARCHAR` | `ActiveUsers` or `ApiCalls` (or another explicitly approved measure). |
+| `DenominatorValue` | `BIGINT` / `DECIMAL` | Denominator value for the same application and reporting date. |
+| `UnitCost` | `DECIMAL` | `AllocatedCost` divided by `DenominatorValue`; null or flagged when the denominator is zero or unavailable. |
+
+**Calculation and quality rules to approve:** Denominator and allocated cost must share application and date grain; do not divide by zero; retain a quality/status indicator for missing telemetry, unallocated spend, or invalid cost rows; keep calculation precision separate from dashboard display rounding.
 
 ## Changing the schema
 
