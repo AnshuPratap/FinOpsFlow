@@ -1,0 +1,6 @@
+[database]
+path = ".local/analytics/finopsflow.duckdb"
+temp_directory = ".local/analytics/tmp"
+threads = 1
+memory_limit = "256MB"
+max_temp_directory_size = "2GB"

@@ -1,0 +1,9 @@
+# Analytics environment, local database files, logs and scratch
+/.venv/
+/.local/
+/config/analytics.local.toml
+
+# Python and pytest generated files
+__pycache__/
+*.py[co]
+.pytest_cache/
