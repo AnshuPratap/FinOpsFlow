@@ -2,7 +2,7 @@
 
 **FinOpsFlow is a planned cloud cost intelligence and unit economics project.** It aims to bring cloud billing data and application usage data together so teams can understand cloud spend, allocate costs, calculate usage-based metrics, and investigate unusual cost changes.
 
-> **Project status:** This repository documentation describes the intended scope and design. It does not claim that integrations, datasets, models, anomaly detection, or dashboards are already implemented.
+> **Project status:** This README describes the intended scope and design. It does not claim that integrations, datasets, models, anomaly detection, or dashboards are already implemented.
 
 ## Problem
 
@@ -63,6 +63,20 @@ This is the proposed workflow. Tool choices and integrations still need team con
 
 Module ownership and detailed interfaces should be agreed by the team.
 
+## Unit Economics metrics
+
+The Unit Economics & ML work proposes these daily metrics:
+
+- **Cost per Active User** = Allocated Cloud Cost / Daily Active Users
+- **Cost per API Call** = Allocated Cloud Cost / Total API Calls
+- **Daily Cloud Cost Change (%)** = ((Today's Cost - Previous Day's Cost) / Previous Day's Cost) × 100
+
+`EffectiveCost` is the proposed cost measure for Unit Economics. `BilledCost` is intended for invoice reconciliation. The team has not formally approved these choices or the reporting rules yet.
+
+Calculations should use allocated cost for the same application, reporting date, and billing currency. DAU and API-call counts come from separate telemetry inputs. Keep currencies separate unless the team approves a conversion method. The reporting timezone, allocation method, telemetry sources, and currency policy still need agreement.
+
+See [`documentation/unit_economics_metrics.md`](documentation/unit_economics_metrics.md) for formulas and calculation rules.
+
 ## Planned technology
 
 | Area | Planned technology or standard | Status |
@@ -76,7 +90,8 @@ Module ownership and detailed interfaces should be agreed by the team.
 
 ## Documentation
 
-- **Data schema** — `documentation/data_schema.md` .It should define fields, types, descriptions, and required/optional status.
+- **Data schema** — [`documentation/data_schema.md`](documentation/data_schema.md). Describes the proposed fields, types, meanings, and required or optional status.
+- **Unit Economics metrics** — [`documentation/unit_economics_metrics.md`](documentation/unit_economics_metrics.md). Describes the proposed formulas, inputs, reporting rules, and open team decisions.
 
 ## Milestones
 
