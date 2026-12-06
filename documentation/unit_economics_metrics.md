@@ -34,6 +34,28 @@ Daily Cloud Cost Change (%) = ((Today's Cost - Previous Day's Cost) / Previous D
 
 This metric measures the percentage increase or decrease in cloud cost compared with the previous day.
 
+## Worked Example
+
+Assume the following costs are allocated to the same application, use the same billing currency, and follow the same reporting rules on both days.
+
+| Metric | Previous Day | Current Day |
+|---|---:|---:|
+| Allocated cloud cost | ₹1,000 | ₹1,500 |
+| Daily active users | 100 | 100 |
+| Cost per active user | ₹10 | ₹15 |
+
+**Cost per Active User**
+
+- Previous day: ₹1,000 / 100 = **₹10**
+- Current day: ₹1,500 / 100 = **₹15**
+- Increase: ((₹15 - ₹10) / ₹10) × 100 = **50%**
+
+**Daily Cloud Cost Change**
+
+((₹1,500 - ₹1,000) / ₹1,000) × 100 = **50% increase**
+
+Cost per API call cannot be calculated in this example because no API-call count was provided.
+
 ## 3. Reporting Rules and Requirements
 
 - Use `EffectiveCost` as the proposed primary cost measure for Unit Economics.
@@ -77,4 +99,3 @@ This metric measures the percentage increase or decrease in cloud cost compared 
 1. **Reporting timezone:** Which timezone and reporting calendar should billing and telemetry use?
 2. **Cost allocation:** How should direct and shared cloud costs be allocated to applications? Which costs should be included?
 3. **Telemetry:** Which sources will provide Daily Active Users and API-call counts, and how will they map to applications?
-4. **Cost measure approval:** The proposed approach is `EffectiveCost` for Unit Economics and `BilledCost` for invoice reconciliation. The team needs to formally approve this approach.
