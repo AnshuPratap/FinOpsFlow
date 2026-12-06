@@ -4,6 +4,7 @@ import argparse
 from collections.abc import Sequence
 from pathlib import Path
 
+from .billing_schema import migrate_database
 from .database import AnalyticsError, initialize_database, load_config
 
 
@@ -17,15 +18,28 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=Path("config/analytics.toml"),
         help="TOML config path, relative to the working directory by default",
     )
+    migrate = subcommands.add_parser("migrate", help="apply the billing schema to an existing database")
+    migrate.add_argument(
+        "--config",
+        type=Path,
+        required=True,
+        help="TOML config selecting the database to migrate",
+    )
     args = parser.parse_args(argv)
 
     try:
         config = load_config(args.config, project_root=Path.cwd())
-        initialize_database(config)
+        if args.command == "init":
+            initialize_database(config)
+            message = "Analytics schemas ready"
+        else:
+            applied = migrate_database(config)
+            message = "Billing schema v1 applied" if applied else "Billing schema v1 already current"
     except AnalyticsError as exc:
-        parser.exit(1, f"Analytics initialization failed: {exc}\n")
+        operation = "initialization" if args.command == "init" else "migration"
+        parser.exit(1, f"Analytics {operation} failed: {exc}\n")
 
-    print(f"Analytics schemas ready in {config.path}")
+    print(f"{message} in {config.path}")
     return 0
 
 

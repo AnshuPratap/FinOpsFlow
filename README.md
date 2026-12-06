@@ -127,3 +127,39 @@ $env:PYTHONPATH = Join-Path $PWD 'src'
 The defaults in `config/analytics.toml` use one thread, a `256MB` buffer memory limit, a `2GB` temporary-storage cap, and `.local/analytics/tmp` for spills. DuckDB's buffer limit does not cap process-wide memory. Use `init --config config/analytics.local.toml` to select a complete local TOML override, including a separate DB and temporary path for experiments. Relative config and data paths resolve from the working directory, so run from the repository root. Runtime files, local override config, and the virtual environment are Git-ignored.
 
 The small fixtures do not verify spill performance. Previous smoke tests verified representative exact decimal storage and aggregation, and decimal division returned `DOUBLE`. Explicit-offset `TIMESTAMPTZ` worked in fixtures. Source timezone remains unknown, and named-zone handling needs separate ICU verification. Extension autoload and auto-install are disabled in the foundation connections.
+
+### Physical billing schema
+
+Use a complete local TOML override with a disposable database path such as `.local/analytics/billing-fixture.duckdb` and a separate spill directory. With the environment above:
+
+```powershell
+& .\.venv\Scripts\python.exe -m finopsflow_analytics init --config config/analytics.local.toml
+& .\.venv\Scripts\python.exe -m finopsflow_analytics migrate --config config/analytics.local.toml
+```
+
+The explicit `migrate` command requires an existing database with the five foundation schemas and an explicit configuration. Version 1 creates the billing tables and writes the version, migration name, DDL checksum and application instant to `meta.schema_migrations` in one transaction. Repeating the command verifies the ledger, table definitions and absence of unexpected standalone unique indexes on managed tables. It reports incompatible tables, unversioned name collisions, or an unexpected version or checksum and preserves existing data. Keep writes serial and use a disposable copy for acceptance testing.
+
+| Relation | Purpose |
+|---|---|
+| `meta.schema_migrations` | Tracks the applied physical schema version and migration checksum. |
+| `meta.source_files` | Stores source namespace, original SHA-256, portable source locator, source schema version and optional timezone provenance with evidence. |
+| `meta.ingestion_runs` | Records attempts against registered files and checks status and finish timestamps. |
+| `stg.billing_charges` | Stores typed billing candidates with original time and tags text and source-file, record-ordinal and run keys. |
+| `stg.billing_issues` | Stores per-run, per-record findings with field or record scope, rule and version, severity, affected output and optional token state. Issues can point to a source record absent from the typed candidate table. |
+
+`BILLING_FIELDS` explicitly maps the ordered 44-field reference shape to typed columns. It includes 43 standard FOCUS fields and the nullable sample-only `Id` as `source_id`. Lineage and provenance sit outside the source projection. File identity is unique within `(source_namespace, original_file_sha256)`, and charge rows use a positive logical record ordinal per registered file. Count logical data records before filtering and exclude the header. DuckDB 2.0.1 enforces the run-to-file foreign key inside `meta`. It disallows foreign keys across schemas. Before publication, the future writer must verify in the same transaction that every staging charge and issue references a registered source file and a run belonging to that file. Writer acceptance must cover unknown files, unknown runs, mismatched file/run pairs, orphan charges and invalid issue lineage. Replay execution and cross-export deduplication are future work.
+
+| Source values | Physical type |
+|---|---|
+| BilledCost, EffectiveCost, ListCost, ContractedCost, PricingQuantity | `DECIMAL(24,13)` |
+| ContractedUnitPrice | `DECIMAL(18,12)` |
+| ListUnitPrice | `DECIMAL(26,19)` |
+| ConsumedQuantity | `DECIMAL(35,17)` |
+
+Preserve signed amounts and legitimate zeros. At ingestion, parse the original token as an exact decimal, check that the scale fits after disregarding insignificant trailing zeros, and check the absolute value against the declared range before casting. A DuckDB decimal cast can round excess scale. Keep the original token or its immutable source reference and record an issue when the value cannot be represented exactly. Keep billed and effective amounts separate. Qualify monetary sums by verified billing currency and use `DECIMAL(38,13)`, with a separate disposition for missing or invalid currency.
+
+Period boundaries have nullable original text, parsed source wall times (`TIMESTAMP`), and verified instants (`TIMESTAMPTZ`). Use explicit verified offsets or agreed source-zone provenance to populate instants. Keep unresolved instants null and retain half-open period semantics `[start, end)`. Reporting dates depend on a separately agreed calendar. For offset-independent inspection with the pinned Windows fixture environment, query instants as epoch microseconds in SQL when Python cannot materialize the session’s named timezone.
+
+All source fields in the candidate table are nullable. `tags_raw` preserves text such as literal `NULL`, an empty string, malformed JSON, or a JSON scalar. `tags_json` is intended for verified objects. The ingestion boundary must validate object shape and duplicate keys before casting, preserve quote-aware source token state, and record exceptions without dropping source evidence. Exact null mappings and eligibility rules remain open.
+
+The provisional `raw.v_focus_charges` interface projects the ordered source names from external Parquet files selected by an explicit manifest. Fixtures show that an absent standard field fails binding, the optional sample Id can be projected as a typed null, and an unexpected field stays outside the explicit projection. Projection alone preserves an incompatible physical type, so the future ingestion boundary must inspect field types before casting. These checks use synthetic Parquet with separate ordinal metadata. The migration creates no persisted landing view, copied dataset, or ingestion pipeline. Producer format, manifest and token lineage await agreement.
