@@ -1,6 +1,6 @@
 # FinOpsFlow Data Schema
 
-> **Status:** Proposed shared schema refinement with Unit Economics & ML schema additions; awaiting pull request review; Physical types, validation policies, and the telemetry, cost allocation, and unit economics output contracts are provisional and require team review and runtime validation.
+> **Status:** Proposed shared schema refinement with Unit Economics & ML schema additions;Physical types, validation policies, and the telemetry, cost allocation, and unit economics output contracts are provisional and require team review and runtime validation.
 
 The table preserves the 44 raw billing columns, source order, and field meanings. Keep the source CSV and original field text available for replay and audit. Database types below describe the proposed curated layer. Ingestion metadata is kept separately from the source CSV contract.
 
@@ -134,7 +134,7 @@ USD was the sample's only populated currency. Use these sample-specific totals a
 | Unit Economics & Machine Learning | Consume currency-qualified costs and coordinate reporting grain, telemetry keys, allocation inputs, and zero-denominator handling. |
 | Dashboard Development | Use agreed calendar, currency filters, billed/effective definitions, data-quality indicators, and presentation rounding. |
 
-Pending team decisions include timezone and calendar, decimal rounding and derived calculations, null mappings and quarantine, category and provider aliases, cross-export identity and deduplication, tag and allocation mappings, telemetry interfaces, and reconciliation acceptance criteria. Database runtime validation remains pending.
+Pending team decisions include the reporting timezone and calendar; cost allocation and tag-to-application or business-unit mappings; telemetry sources, application mapping, and data availability; approval of EffectiveCost for Unit Economics and BilledCost for invoice reconciliation; currency conversion policy; decimal precision, rounding, and derived calculation rules; null handling and quarantine severity; category and provider aliases; cross-export identity and deduplication; and reconciliation acceptance criteria. Database runtime validation remains pending.
 
 ## Telemetry Schema
 
@@ -162,7 +162,7 @@ Pending team decisions include timezone and calendar, decimal rounding and deriv
 | `EffectiveFrom` | `DATE` | Inclusive start of mapping validity. |
 | `EffectiveTo` | `DATE` | Exclusive end of mapping validity; support open-ended current mappings. |
 
-When no valid mapping exists, retain the cost as unallocated and report it separately; do not assign it arbitrarily. Extract only allocation tags approved by the team, after validating tag keys and values.
+When no valid mapping exists, retain the cost as unallocated and report it separately; do not assign it arbitrarily. Extract only allocation tags approved, after validating tag keys and values.
 
 ## Unit Economics Output Schema
 
@@ -175,7 +175,7 @@ The output carries time, application, currency, cost definition, and denominator
 | `UsageDate` | `DATE` | Daily reporting date after the approved timezone and attribution rule are applied. |
 | `ApplicationId` | `VARCHAR` | Application identifier; use the approved telemetry/allocation key. |
 | `BillingCurrency` | `VARCHAR` | Currency of the source cost (validate as ISO 4217); never aggregate currencies together. |
-| `CostMeasure` | `VARCHAR` | `EffectiveCost` or `BilledCost`; label which field produced the metric. The proposal recommends `EffectiveCost` for unit economics and retaining `BilledCost` for invoice reconciliation; team approval is required and the measures must remain separate. |
+| `CostMeasure` | `VARCHAR` | `EffectiveCost` or `BilledCost`; label which field produced the metric. The proposal recommends `EffectiveCost` for unit economics and retaining `BilledCost` for invoice reconciliation. |
 | `TotalCost` | `DECIMAL` | Currency-qualified cost before application allocation, at the defined reporting grain. |
 | `AllocatedCost` | `DECIMAL` | Cost assigned to this application under the approved allocation mapping. |
 | `DenominatorType` | `VARCHAR` | `ActiveUsers` or `ApiCalls` (or another explicitly approved measure). |
