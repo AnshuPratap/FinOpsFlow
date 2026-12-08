@@ -1,0 +1,18 @@
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Large source datasets and generated data
+data/sample/
+data/processed/
+*.csv.gz
+*.parquet
+
+# Local environment files
+.env

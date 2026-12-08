@@ -1,0 +1,2 @@
+Id,issue,Tags_sample
+3,"Valid JSON, but not an object","""[('user_runs_on_job_started', 'true'), ('user_runs_on_bucket_cache', 'px4-ci-s3bucketcache-kexypsmb3y34'), ('user_runs_on_repo_full_name', 'px4/px4-autopilot'), ('user_runs_on_labels', 'runs-on-runner-8cpu-linux-x64-image-ubuntu22-full-x64-run-id-10998362227'), ('aws_created_by', 'AssumedRole:AROA3ZRAQ7MHUDZOEGJRM:21d8433c-c7f9-4021-af43-f29d1822612b'), ('user_runs_on_role_id', 'AROA3ZRAQ7MHXSJ4Y24FB'), ('user_runs_on_image_id', 'ubuntu22-full-x64'), ('user_runs_on_runner_id', '8cpu-linux-x64')"

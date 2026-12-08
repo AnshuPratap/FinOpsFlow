@@ -1,0 +1,13 @@
+column,type,valid_values,missing,invalid,max_integer_digits,max_fractional_digits,max_precision,offset_bearing,offset_free
+BilledCost,decimal,5488359,0,0,4,11,15,,
+ConsumedQuantity,decimal,5470232,18127,0,15,15,30,,
+ContractedCost,decimal,5451943,36416,0,4,11,15,,
+ContractedUnitPrice,decimal,5451428,36931,0,3,11,14,,
+EffectiveCost,decimal,5488359,0,0,4,11,15,,
+ListCost,decimal,5488100,259,0,4,11,15,,
+ListUnitPrice,decimal,5480625,7734,0,3,17,17,,
+PricingQuantity,decimal,5487844,515,0,7,11,18,,
+BillingPeriodStart,timestamp,5488359,0,0,,,,0,5488359
+BillingPeriodEnd,timestamp,5488359,0,0,,,,0,5488359
+ChargePeriodStart,timestamp,5488359,0,0,,,,0,5488359
+ChargePeriodEnd,timestamp,5488359,0,0,,,,0,5488359

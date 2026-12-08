@@ -1,0 +1,45 @@
+column,value,count
+ChargeCategory,Usage,5457377
+ChargeCategory,Credit,17334
+ChargeCategory,Adjustment,12740
+ChargeCategory,Tax,515
+ChargeCategory,Purchase,278
+ChargeCategory,usage,115
+ChargeClass,NULL,5488244
+ChargeClass,,115
+ChargeFrequency,Usage-Based,5434216
+ChargeFrequency,Usage-based,36416
+ChargeFrequency,One-Time,17334
+ChargeFrequency,Recurring,278
+ChargeFrequency,NULL,115
+PricingCategory,Standard,5416101
+PricingCategory,,36416
+PricingCategory,Other,17803
+PricingCategory,Committed,12438
+PricingCategory,Dynamic,5486
+PricingCategory,standard,115
+ServiceCategory,Compute,2320608
+ServiceCategory,Storage,1059414
+ServiceCategory,Networking,958957
+ServiceCategory,Management and Governance,502942
+ServiceCategory,Other,303426
+ServiceCategory,Integration,119534
+ServiceCategory,Databases,118642
+ServiceCategory,AI and Machine Learning,45578
+ServiceCategory,Identity,32810
+ServiceCategory,Security,13131
+ServiceCategory,Business Applications,3871
+ServiceCategory,Analytics,3476
+ServiceCategory,Web,3100
+ServiceCategory,,1545
+ServiceCategory,Developer Tools,730
+ServiceCategory,Others,333
+ServiceCategory,Migration,143
+ServiceCategory,GCP,115
+ServiceCategory,Media,4
+BillingCurrency,USD,5488132
+BillingCurrency,,227
+ProviderName,AWS,5181336
+ProviderName,Microsoft,270492
+ProviderName,Oracle,36416
+ProviderName,Google Cloud,115
