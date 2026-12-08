@@ -8,7 +8,7 @@ Billing data tells us what a cloud resource cost. It may not show which applicat
 
 ## Direct allocation
 
-When a resource clearly belongs to one application, assign its eligible cost directly to that application. Use the agreed cost measure, reporting date, and billing currency.
+When a resource clearly belongs to one application, assign its eligible cost directly to that application. Use the agreed cost measure, reporting date, and billing currency. The billing source provides `ResourceId` (Analytics field `resource_id`) and `Tags` (Analytics field `tags_json`) as possible mapping evidence. These fields do not by themselves establish an ApplicationId; use only a verified, approved resource or tag mapping.
 
 ## Shared allocation
 
