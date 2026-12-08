@@ -60,7 +60,7 @@ Cost per API call cannot be calculated in this example because no API-call count
 
 - Use `EffectiveCost` as the proposed primary cost measure for Unit Economics.
 - Use `BilledCost` for invoice reconciliation.
-- Derive `UsageDate` from `ChargePeriodStart`.
+- Derive `UsageDate` from the approved local or UTC interpretation of `ChargePeriodStart` after the reporting timezone and calendar are set.
 - Use the same reporting date and timezone for billing and telemetry.
 - Match billing costs and telemetry counts using the same application and reporting period.
 - Apply the agreed cost allocation before calculating cost per active user or cost per API call.
@@ -75,14 +75,16 @@ Cost per API call cannot be calculated in this example because no API-call count
 
 ### Billing Data
 
-| Field               | Purpose                                  |
-| ------------------- | ---------------------------------------- |
-| `EffectiveCost`     | Proposed cost measure for Unit Economics |
-| `BilledCost`        | Invoice reconciliation                   |
-| `BillingCurrency`   | Currency identification                  |
-| `ChargePeriodStart` | Source for deriving `UsageDate`          |
-| `ServiceName`       | Service-level cost analysis              |
-| `ResourceId`        | Resource identification                  |
+The Data Engineering Parquet file uses the original source field names and stores the converted values as strings. Analytics Engineering defines the typed staging names below for `stg.billing_charges`; the Parquet-to-table load is still needed before Unit Economics can query these fields.
+
+| Source field | Analytics staging field | Purpose |
+|---|---|---|
+| `EffectiveCost` | `effective_cost` — `DECIMAL(24,13)` | Proposed Unit Economics cost measure |
+| `BilledCost` | `billed_cost` — `DECIMAL(24,13)` | Invoice reconciliation |
+| `BillingCurrency` | `billing_currency` — `VARCHAR` | Currency identification |
+| `ChargePeriodStart` | `charge_period_start_local` — `TIMESTAMP`; raw and UTC fields also defined | Derive `UsageDate` after timezone/calendar selection |
+| `ServiceName` | `service_name` — `VARCHAR` | Service-level cost analysis |
+| `ResourceId` | `resource_id` — `VARCHAR` | Resource identification and possible allocation mapping |
 
 ### Separate Telemetry Inputs
 
