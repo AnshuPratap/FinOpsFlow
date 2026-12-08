@@ -2,7 +2,7 @@
 
 **FinOpsFlow is a planned cloud cost intelligence and unit economics project.** It aims to bring cloud billing data and application usage data together so teams can understand cloud spend, allocate costs, calculate usage-based metrics, and investigate unusual cost changes.
 
-> **Project status:** This README describes the intended scope and design. It does not claim that integrations, datasets, models, anomaly detection, or dashboards are already implemented.
+> **Project status:** Data Engineering has a converter for the 44-column billing input, and Analytics Engineering has defined the DuckDB billing schema. Loading the Parquet output into that schema and making it available to Unit Economics is still pending. This README describes the planned scope; it does not claim a live billing or telemetry integration, completed unit-economics calculations, or a dashboard.
 
 ## Problem
 
@@ -91,7 +91,9 @@ See [`documentation/unit_economics_metrics.md`](documentation/unit_economics_met
 ## Documentation
 
 - **Data schema** — [`documentation/data_schema.md`](documentation/data_schema.md). Describes the proposed fields, types, meanings, and required or optional status.
-- **Unit Economics metrics** — [`documentation/unit_economics_metrics.md`](documentation/unit_economics_metrics.md). Describes the proposed formulas, inputs, reporting rules, and open team decisions.
+- **Unit Economics input requirements** — [`documentation/unit_economics_input_requirements.md`](documentation/unit_economics_input_requirements.md). Describes the billing handoff, Analytics field mappings, and separate telemetry inputs.
+- **Unit Economics metrics** — [`documentation/unit_economics_metrics.md`](documentation/unit_economics_metrics.md). Describes the proposed formulas, inputs, and reporting rules.
+- **Cost allocation rules** — [`documentation/cost_allocation_rules.md`](documentation/cost_allocation_rules.md). Describes direct and shared cost allocation and how to handle costs without a verified application mapping.
 
 ## Milestones
 
