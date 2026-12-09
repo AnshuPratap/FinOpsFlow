@@ -1,3 +1,4 @@
+# TEST_ONLY: This script belongs to the 1,000-row sample workflow, not main analysis.
 
 import pandas as pd
 import pyarrow as pa

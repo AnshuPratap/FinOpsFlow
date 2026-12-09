@@ -1,0 +1,53 @@
+{
+    "dataset_role": "MAIN_ANALYSIS",
+    "dataset_name": "FOCUS 1.0 Full Sample Dataset",
+    "source_file": "data/sample/focus/focus_data_table.csv.gz",
+    "source_rows": 5488359,
+    "source_columns": 44,
+    "staging_file": "data/processed/focus_data_raw.parquet",
+    "manifest": "data_engineering/data/manifests/focus_large_dataset_manifest.json",
+    "reports": [
+        {
+            "file": "data/reports/focus_missing_value_profile.csv",
+            "source_dataset": "MAIN_ANALYSIS",
+            "source_file": "data/sample/focus/focus_data_table.csv.gz",
+            "staging_file": "data/processed/focus_data_raw.parquet",
+            "source_rows": 5488359
+        },
+        {
+            "file": "data/reports/focus_numeric_timestamp_profile.csv",
+            "source_dataset": "MAIN_ANALYSIS",
+            "source_file": "data/sample/focus/focus_data_table.csv.gz",
+            "staging_file": "data/processed/focus_data_raw.parquet",
+            "source_rows": 5488359
+        },
+        {
+            "file": "data/reports/focus_category_profile.csv",
+            "source_dataset": "MAIN_ANALYSIS",
+            "source_file": "data/sample/focus/focus_data_table.csv.gz",
+            "staging_file": "data/processed/focus_data_raw.parquet",
+            "source_rows": 5488359
+        },
+        {
+            "file": "data/reports/focus_tags_profile.csv",
+            "source_dataset": "MAIN_ANALYSIS",
+            "source_file": "data/sample/focus/focus_data_table.csv.gz",
+            "staging_file": "data/processed/focus_data_raw.parquet",
+            "source_rows": 5488359
+        },
+        {
+            "file": "data/reports/focus_tags_issues.csv",
+            "source_dataset": "MAIN_ANALYSIS",
+            "source_file": "data/sample/focus/focus_data_table.csv.gz",
+            "staging_file": "data/processed/focus_data_raw.parquet",
+            "source_rows": 5488359
+        },
+        {
+            "file": "data/reports/period_order_issues.csv",
+            "source_dataset": "MAIN_ANALYSIS",
+            "source_file": "data/sample/focus/focus_data_table.csv.gz",
+            "staging_file": "data/processed/focus_data_raw.parquet",
+            "source_rows": 5488359
+        }
+    ]
+}

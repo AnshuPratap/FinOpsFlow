@@ -1,3 +1,16 @@
+## Dataset Source and Scope
+
+- Dataset role: **MAIN_ANALYSIS**
+- Dataset: FOCUS 1.0 Full Sample Dataset
+- Source file: `data/sample/focus/focus_data_table.csv.gz`
+- Records: 5,488,359
+- Columns: 44
+- Staging file: `data/processed/focus_data_raw.parquet`
+- Main manifest: `data_engineering/data/manifests/focus_large_dataset_manifest.json`
+- Separate test dataset: `focus_sample.csv` (1,000 rows), labelled **TEST_ONLY** in `data_engineering/data/manifests/sample_ingestion_manifest.json`.
+
+All profiling and validation findings in this summary refer to the full MAIN_ANALYSIS dataset, not the 1,000-row test sample.
+
 
 # FinOpsFlow - FOCUS Data Quality Summary
 

@@ -1,5 +1,8 @@
 
+# TEST_ONLY: This script belongs to the 1,000-row sample workflow, not main analysis.
+
 import duckdb
+import pytest
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -9,6 +12,12 @@ PARQUET_FILE = (
     / "data"
     / "processed"
     / "focus_sample_focus1.parquet"
+)
+
+# Skip this test-only suite when its optional fixture is unavailable.
+pytestmark = pytest.mark.skipif(
+    not PARQUET_FILE.exists(),
+    reason="TEST_ONLY fixture is unavailable: focus_sample_focus1.parquet"
 )
 
 

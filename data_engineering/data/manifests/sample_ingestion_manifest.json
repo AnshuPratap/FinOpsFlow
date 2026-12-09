@@ -66,5 +66,8 @@
             "status": "success",
             "error": null
         }
-    ]
+    ],
+    "dataset_role": "TEST_ONLY",
+    "dataset_name": "FOCUS 1,000-row Test Sample",
+    "purpose": "Small dataset for development and quick tests only; not for main project analysis"
 }
