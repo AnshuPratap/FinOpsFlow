@@ -1,0 +1,26 @@
+[
+  {
+    "httpStatus": 422,
+    "error": {
+      "code": "invalid_filter",
+      "message": "Choose a supported billing currency.",
+      "requestId": "synthetic-request-1"
+    }
+  },
+  {
+    "httpStatus": 409,
+    "error": {
+      "code": "snapshot_expired",
+      "message": "Refresh all dashboard panels.",
+      "requestId": "synthetic-request-2"
+    }
+  },
+  {
+    "httpStatus": 503,
+    "error": {
+      "code": "snapshot_unavailable",
+      "message": "Analytics are temporarily unavailable.",
+      "requestId": "synthetic-request-3"
+    }
+  }
+]

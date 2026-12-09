@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "synthetic-demo-01",
+  "asOf": "2026-12-03T12:00:00Z",
+  "isSynthetic": true,
+  "reportingCalendarId": "illustrative-only-yyyy-mm-dd",
+  "status": "ok",
+  "data": {
+    "rows": [
+      {
+        "dimensionKey": "aws:compute",
+        "dimensionLabel": "compute",
+        "providerName": "AWS",
+        "billingCurrency": "USD",
+        "billingRecordCount": 3,
+        "effectiveCost": "120.0000000000000",
+        "billedCost": "133.0000000000000",
+        "listCost": "158.0000000000000",
+        "contractedCost": "143.0000000000000"
+      },
+      {
+        "dimensionKey": "microsoft:storage",
+        "dimensionLabel": "storage",
+        "providerName": "Microsoft",
+        "billingCurrency": "USD",
+        "billingRecordCount": 1,
+        "effectiveCost": "20.0000000000000",
+        "billedCost": "25.0000000000000",
+        "listCost": "30.0000000000000",
+        "contractedCost": "27.0000000000000"
+      }
+    ]
+  },
+  "page": {
+    "limit": 50,
+    "offset": 0,
+    "total": 2,
+    "hasMore": false
+  }
+}

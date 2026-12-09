@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "synthetic-demo-01",
+  "asOf": "2026-12-03T12:00:00Z",
+  "isSynthetic": true,
+  "reportingCalendarId": "illustrative-only-yyyy-mm-dd",
+  "status": "ok",
+  "data": {
+    "granularity": "daily",
+    "rows": [
+      {
+        "periodStart": "2026-12-01",
+        "periodEndExclusive": "2026-12-02",
+        "providerName": "AWS",
+        "billingCurrency": "USD",
+        "billingRecordCount": 2,
+        "effectiveCost": "90.0000000000000",
+        "billedCost": "98.0000000000000",
+        "listCost": "113.0000000000000",
+        "contractedCost": "103.0000000000000"
+      },
+      {
+        "periodStart": "2026-12-02",
+        "periodEndExclusive": "2026-12-03",
+        "providerName": "AWS",
+        "billingCurrency": "USD",
+        "billingRecordCount": 1,
+        "effectiveCost": "30.0000000000000",
+        "billedCost": "35.0000000000000",
+        "listCost": "45.0000000000000",
+        "contractedCost": "40.0000000000000"
+      },
+      {
+        "periodStart": "2026-12-02",
+        "periodEndExclusive": "2026-12-03",
+        "providerName": "Microsoft",
+        "billingCurrency": "USD",
+        "billingRecordCount": 1,
+        "effectiveCost": "20.0000000000000",
+        "billedCost": "25.0000000000000",
+        "listCost": "30.0000000000000",
+        "contractedCost": "27.0000000000000"
+      }
+    ]
+  }
+}

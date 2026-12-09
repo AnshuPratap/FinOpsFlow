@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "synthetic-demo-01",
+  "asOf": "2026-12-03T12:00:00Z",
+  "isSynthetic": true,
+  "reportingCalendarId": "illustrative-only-yyyy-mm-dd",
+  "status": "ok",
+  "data": {
+    "currencies": [
+      "EUR",
+      "USD"
+    ],
+    "availableDateRange": {
+      "start": "2026-12-01",
+      "endExclusive": "2026-12-03"
+    },
+    "calendarReady": true,
+    "supportedFilters": [
+      "date_start",
+      "date_end_exclusive",
+      "billing_currency",
+      "provider",
+      "service",
+      "region",
+      "account",
+      "charge_category"
+    ],
+    "providers": [
+      {
+        "key": "aws",
+        "label": "AWS"
+      },
+      {
+        "key": "microsoft",
+        "label": "Microsoft"
+      }
+    ],
+    "services": [
+      {
+        "key": "aws:compute",
+        "label": "compute"
+      },
+      {
+        "key": "microsoft:storage",
+        "label": "storage"
+      }
+    ],
+    "regions": [
+      {
+        "key": "aws:r1",
+        "label": "r1"
+      },
+      {
+        "key": "microsoft:r2",
+        "label": "r2"
+      }
+    ],
+    "accounts": [
+      {
+        "key": "aws:acct-a",
+        "label": "acct-a"
+      },
+      {
+        "key": "microsoft:acct-b",
+        "label": "acct-b"
+      }
+    ],
+    "chargeCategories": [
+      {
+        "key": "aws:usage",
+        "label": "Usage"
+      },
+      {
+        "key": "microsoft:usage",
+        "label": "Usage"
+      },
+      {
+        "key": "aws:credit",
+        "label": "Credit"
+      }
+    ]
+  }
+}

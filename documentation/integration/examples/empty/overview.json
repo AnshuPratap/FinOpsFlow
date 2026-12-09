@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "synthetic-demo-01",
+  "asOf": "2026-12-03T12:00:00Z",
+  "isSynthetic": true,
+  "reportingCalendarId": "illustrative-only-yyyy-mm-dd",
+  "status": "empty",
+  "data": {
+    "billingCurrency": "USD",
+    "billingRecordCount": 0,
+    "effectiveCost": null,
+    "billedCost": null,
+    "listCost": null,
+    "contractedCost": null,
+    "providerCount": 0,
+    "serviceCount": 0,
+    "accountCount": 0,
+    "billedVsEffectiveVariance": null,
+    "creditsAndAdjustmentsTotal": null,
+    "latestDailyChangePct": null,
+    "allocatedCost": null,
+    "unallocatedCost": null,
+    "unallocatedSharePct": null,
+    "activeAnomalyCount": null,
+    "highSeverityAnomalyCount": null,
+    "recordRetentionRatePct": null,
+    "unavailableMetrics": [
+      "allocatedCost",
+      "unallocatedCost",
+      "unallocatedSharePct",
+      "activeAnomalyCount",
+      "highSeverityAnomalyCount",
+      "recordRetentionRatePct"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "synthetic-demo-01",
+  "asOf": "2026-12-03T12:00:00Z",
+  "isSynthetic": true,
+  "reportingCalendarId": "illustrative-only-yyyy-mm-dd",
+  "status": "empty",
+  "data": {
+    "currencies": [
+      "EUR",
+      "USD"
+    ],
+    "providers": [],
+    "services": [],
+    "regions": [],
+    "accounts": [],
+    "chargeCategories": [],
+    "availableDateRange": null,
+    "supportedFilters": [
+      "date_start",
+      "date_end_exclusive",
+      "billing_currency",
+      "provider",
+      "service",
+      "region",
+      "account",
+      "charge_category"
+    ],
+    "calendarReady": true
+  }
+}

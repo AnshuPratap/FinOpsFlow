@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "synthetic-demo-01",
+  "asOf": "2026-12-03T12:00:00Z",
+  "isSynthetic": true,
+  "reportingCalendarId": "illustrative-only-yyyy-mm-dd",
+  "status": "ok",
+  "data": {
+    "buckets": [
+      {
+        "billingCurrency": "EUR",
+        "rawRecordCount": 1,
+        "curatedRecordCount": 1,
+        "excludedRecordCount": 0,
+        "missingCurrencyRecordCount": 0,
+        "issueCount": 0,
+        "unparseableBilledCount": 0,
+        "unparseableEffectiveCount": 0,
+        "reconcilesExact": true,
+        "rawBilledTotal": "8.0000000000000",
+        "curatedBilledTotal": "8.0000000000000",
+        "excludedOriginalBilledTotal": null,
+        "includedOriginalBilledTotal": "8.0000000000000",
+        "deltaBilledTotal": "0.0000000000000",
+        "rawEffectiveTotal": "7.0000000000000",
+        "curatedEffectiveTotal": "7.0000000000000",
+        "excludedOriginalEffectiveTotal": null,
+        "includedOriginalEffectiveTotal": "7.0000000000000",
+        "deltaEffectiveTotal": "0.0000000000000"
+      },
+      {
+        "billingCurrency": "USD",
+        "rawRecordCount": 5,
+        "curatedRecordCount": 4,
+        "excludedRecordCount": 1,
+        "missingCurrencyRecordCount": 0,
+        "issueCount": 1,
+        "unparseableBilledCount": 0,
+        "unparseableEffectiveCount": 0,
+        "reconcilesExact": true,
+        "rawBilledTotal": "166.0000000000000",
+        "curatedBilledTotal": "158.0000000000000",
+        "excludedOriginalBilledTotal": "8.0000000000000",
+        "includedOriginalBilledTotal": "158.0000000000000",
+        "deltaBilledTotal": "0.0000000000000",
+        "rawEffectiveTotal": "146.0000000000000",
+        "curatedEffectiveTotal": "140.0000000000000",
+        "excludedOriginalEffectiveTotal": "6.0000000000000",
+        "includedOriginalEffectiveTotal": "140.0000000000000",
+        "deltaEffectiveTotal": "0.0000000000000"
+      },
+      {
+        "billingCurrency": "MISSING",
+        "rawRecordCount": 1,
+        "curatedRecordCount": 0,
+        "excludedRecordCount": 1,
+        "missingCurrencyRecordCount": 1,
+        "issueCount": 1,
+        "unparseableBilledCount": 0,
+        "unparseableEffectiveCount": 0,
+        "reconcilesExact": true,
+        "rawBilledTotal": "0.0000000000000",
+        "curatedBilledTotal": null,
+        "excludedOriginalBilledTotal": "0.0000000000000",
+        "includedOriginalBilledTotal": null,
+        "deltaBilledTotal": null,
+        "rawEffectiveTotal": "0.0000000000000",
+        "curatedEffectiveTotal": null,
+        "excludedOriginalEffectiveTotal": "0.0000000000000",
+        "includedOriginalEffectiveTotal": null,
+        "deltaEffectiveTotal": null
+      }
+    ]
+  },
+  "page": {
+    "limit": 50,
+    "offset": 0,
+    "total": 3,
+    "hasMore": false
+  }
+}
